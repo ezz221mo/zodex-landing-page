@@ -22,7 +22,7 @@ const NAV = ["about", "projects", "services", "founder", "contact"];
 const btnBase = "inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full font-bold text-[17px] transition active:scale-95 text-center";
 const BtnPrimary = (p) => <a {...p} className={`${btnBase} grad-bg text-cream-100 shadow-[0_10px_30px_-10px_rgba(200,116,42,.6)] hover:-translate-y-1 hover:shadow-[0_16px_36px_-10px_rgba(200,116,42,.8)] ${p.className || ""}`} />;
 const BtnGhost = (p) => <a {...p} className={`${btnBase} text-cream-100 ring-[1.5px] ring-green-300/50 hover:bg-green-500/20 hover:-translate-y-1 ${p.className || ""}`} />;
-const Kicker = ({ children }) => <span className="inline-block mb-3 px-4 py-1.5 rounded-full bg-gradient-to-br from-green-600/35 to-orange-600/30 text-orange-300 font-bold text-sm ring-1 ring-orange-300/25">{children}</span>;
+const Kicker = ({ children }) => <span className="block mb-3 text-base font-bold text-orange-300">{children}</span>;
 const fade = { initial: { opacity: 0, y: 36 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.6, ease: "easeOut" as const } };
 const Section = ({ id, children, className = "" }: any) => <section id={id} className={`scroll-mt-20 mx-auto max-w-[1180px] px-4 sm:px-8 py-14 md:py-20 ${className}`}>{children}</section>;
 const go = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
@@ -36,7 +36,6 @@ function ProjectCard({ p, lang }) {
         <div className="relative aspect-[3/2] overflow-hidden bg-ink-700">
           <img src={p.image} alt={p.title[lang]} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
           {badge && <span className={`absolute top-3.5 start-3.5 px-3.5 py-1.5 rounded-full text-[13px] font-extrabold ${badge[0]}`}>{badge[1]}</span>}
-          <span className="absolute bottom-3 end-3 rounded-full bg-ink-900/80 px-3 py-1 text-xs font-bold text-green-300 backdrop-blur">{t["cat_" + p.cat]}</span>
         </div>
         <div className="relative flex flex-1 flex-col gap-2.5 p-5 sm:p-6">
           <h3 className="text-xl font-bold leading-snug">{p.title[lang]}{p.isNew && <span className="ms-2 whitespace-nowrap text-base font-extrabold text-orange-300">{t.new_tag}</span>}</h3>
@@ -114,11 +113,7 @@ export default function App() {
                 <BtnPrimary href="#projects" onClick={go("projects")} className="max-sm:w-full">{t.btn_projects}</BtnPrimary>
                 <BtnGhost href={contact.whatsapp} target="_blank" rel="noopener" className="max-sm:w-full">{t.btn_wa}</BtnGhost>
               </div>
-              <div className="mt-9 flex flex-wrap gap-8">
-                {[[String(projects.length), t.stat1], ["4", t.stat2], ["2026", t.stat3]].map(([b, s]) => (
-                  <div key={s}><b className="block text-3xl font-black">{b}</b><span className="text-sm text-cream-400">{s}</span></div>
-                ))}
-              </div>
+              
             </div>
             <motion.div className="relative order-1 justify-self-center w-[min(230px,60%)] md:order-2 md:w-[min(360px,100%)]" initial={{ opacity: 0, scale: 0.9, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.9, ease: "easeOut" }}>
               <div className="absolute -inset-5 rounded-[48px] grad-bg opacity-30 blur-3xl" />
