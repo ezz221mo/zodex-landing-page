@@ -66,9 +66,10 @@ export const projects: Project[] = [
     title: { ar: "نظام إدارة العيادات «نبض الحياة»", en: "Clinic Management System \"Nabd Al-Hayat\"" },
     desc: { ar: "حجز المواعيد، إدارة العيادة، متابعة الدور لحظيًا وتقدير وقت الانتظار.", en: "Appointment booking, clinic management, real-time queue tracking and waiting-time estimates." },
     link: "https://nabd-amber.vercel.app/", cta: { ar: "فتح النظام", en: "Open system" } },
-  { id: "dental", cat: "systems", image: dental, status: "soon",
-    title: { ar: "نظام إدارة عيادة أسنان", en: "Dental Clinic Platform" },
-    desc: { ar: "منصة لحجز المواعيد ومتابعة المرضى ولوحات تحكم متجاوبة.", en: "A platform for appointment booking, patient tracking and responsive dashboards." } },
+  { id: "dental", cat: "systems", image: dental,
+    title: { ar: "موقع عيادة أسنان (ستوديو لوميرا)", en: "Dental Clinic Website (LUMERA Dental Studio)" },
+    desc: { ar: "موقع لعيادة أسنان: العلاجات والتجميل وبروتوكول التقويم وتجارب المرضى والموقع وحجز استشارة.", en: "A dental clinic website: treatments and cosmetic care, the orthodontics protocol, patient stories, location and consultation booking." },
+    link: "https://white-pearl-dental-clinic.vercel.app/", cta: { ar: "فتح الموقع", en: "Open site" } },
 ];
 
 export const services = [
