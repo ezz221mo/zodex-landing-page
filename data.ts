@@ -6,7 +6,7 @@ import grocery from "./img-grocery.svg";
 import zedmotion from "./img-zedmotion.svg";
 import agent from "./img-agent.svg";
 import hanlaab from "./img-hanlaab.svg";
-import dental from "./img-dental.svg";
+import dental from "./img-dental.jpg";
 import portfolio from "./img-portfolio.svg";
 
 export type Lang = "ar" | "en";
